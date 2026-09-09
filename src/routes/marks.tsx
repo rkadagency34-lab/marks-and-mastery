@@ -37,9 +37,9 @@ function MarksPage() {
     e.preventDefault();
     const total = Number(form.totalMarks);
     const got = Number(form.obtainedMarks);
-    if (!form.subjectName.trim()) return toast.error("Subject name cannot be empty");
-    if (!(total > 0)) return toast.error("Total marks must be greater than zero");
-    if (got < 0 || got > total) return toast.error("Obtained marks cannot exceed total marks");
+    if (!form.subjectName.trim()) { toast.error("Subject name cannot be empty"); return; }
+    if (!(total > 0)) { toast.error("Total marks must be greater than zero"); return; }
+    if (got < 0 || got > total) { toast.error("Obtained marks cannot exceed total marks"); return; }
     add({
       subjectName: form.subjectName.trim(),
       totalMarks: total,

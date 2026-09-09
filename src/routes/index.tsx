@@ -148,4 +148,3 @@ function Stat({
   );
 }
 
-export { percentage };

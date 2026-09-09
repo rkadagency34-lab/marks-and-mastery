@@ -42,8 +42,8 @@ function PlannerPage() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.subject.trim()) return toast.error("Subject cannot be empty");
-    if (!form.timeSlot.trim()) return toast.error("Please enter a time slot");
+    if (!form.subject.trim()) { toast.error("Subject cannot be empty"); return; }
+    if (!form.timeSlot.trim()) { toast.error("Please enter a time slot"); return; }
     add({
       day: form.day,
       timeSlot: form.timeSlot.trim(),

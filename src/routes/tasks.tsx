@@ -53,7 +53,7 @@ function TasksPage() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.title.trim()) return toast.error("Task title cannot be empty");
+    if (!form.title.trim()) { toast.error("Task title cannot be empty"); return; }
     add({ ...form, title: form.title.trim(), status: "Pending" });
     setForm(empty);
     toast.success("Task added");
