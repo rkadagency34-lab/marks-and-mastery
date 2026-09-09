@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen, CalendarDays, CheckCircle2, ListTodo, TrendingUp } from "lucide-react";
-import { percentage, useSlots, useSubjects, useTasks } from "@/lib/study-store";
+import { useSlots, useSubjects, useTasks } from "@/lib/study-store";
 
 export const Route = createFileRoute("/")({
   head: () => ({
