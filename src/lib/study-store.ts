@@ -125,7 +125,7 @@ export function useProfileState(): ProfileCtx {
     const next = read<Profile>(PROFILES_KEY).filter((p) => p.id !== id);
     write(PROFILES_KEY, next);
     setProfiles(next);
-    for (const k of ["subjects", "tasks", "slots"]) {
+    for (const k of ["subjects", "tasks", "slots", "exams"]) {
       window.localStorage.removeItem(`ssp.${k}.${id}`);
     }
     setActiveId((cur) => {
