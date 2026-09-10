@@ -1,4 +1,6 @@
 import { useState, type ReactNode } from "react";
+import { GraduationCap, LogIn } from "lucide-react";
+import logo from "@/assets/logo.png";
 import {
   PROFILE_COLORS,
   ProfileContext,
@@ -36,7 +38,10 @@ function ProfileSetup() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-5 py-10">
       <div className="w-full max-w-md rounded-xl border border-border bg-card p-6">
-        <h1 className="text-2xl font-bold tracking-tight">Who's studying?</h1>
+        <img src={logo} alt="Smart Study Planner logo" className="mb-3 h-12 w-12" />
+        <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
+          <GraduationCap className="h-6 w-6 text-primary" /> Who's studying?
+        </h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Each student keeps their own marks, tasks and timetable.
         </p>
@@ -108,7 +113,7 @@ function ProfileSetup() {
             </div>
           </div>
           <Button type="submit" className="w-full">
-            Start planning
+            <LogIn className="mr-1.5 h-4 w-4" /> Start planning
           </Button>
         </form>
       </div>
