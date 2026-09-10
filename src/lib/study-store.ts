@@ -31,6 +31,15 @@ export type Slot = {
   topic: string;
 };
 
+export type Exam = {
+  id: string;
+  subject: string;
+  examDate: string;
+  examTime: string;
+  room: string;
+  syllabus: string;
+};
+
 export type Profile = {
   id: string;
   name: string;
@@ -84,6 +93,7 @@ type ProfileCtx = {
   addProfile: (p: Omit<Profile, "id">) => string;
   removeProfile: (id: string) => void;
   selectProfile: (id: string) => void;
+  signOut: () => void;
 };
 
 export const ProfileContext = createContext<ProfileCtx | null>(null);
@@ -132,6 +142,11 @@ export function useProfileState(): ProfileCtx {
     setActiveId(id);
   }, []);
 
+  const signOut = useCallback(() => {
+    window.localStorage.removeItem(ACTIVE_KEY);
+    setActiveId(null);
+  }, []);
+
   return {
     profiles,
     activeId,
@@ -140,6 +155,7 @@ export function useProfileState(): ProfileCtx {
     addProfile,
     removeProfile,
     selectProfile,
+    signOut,
   };
 }
 
@@ -199,6 +215,7 @@ function useCollection<T extends { id: string }>(name: string) {
 export const useSubjects = () => useCollection<Subject>("subjects");
 export const useTasks = () => useCollection<Task>("tasks");
 export const useSlots = () => useCollection<Slot>("slots");
+export const useExams = () => useCollection<Exam>("exams");
 
 export const percentage = (s: Subject) =>
   s.totalMarks > 0 ? (s.obtainedMarks / s.totalMarks) * 100 : 0;
