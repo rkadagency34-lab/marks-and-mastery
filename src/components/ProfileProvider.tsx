@@ -1,4 +1,6 @@
 import { useState, type ReactNode } from "react";
+import { GraduationCap, LogIn } from "lucide-react";
+import logo from "@/assets/logo.png";
 import {
   PROFILE_COLORS,
   ProfileContext,

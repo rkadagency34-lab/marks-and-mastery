@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Trash2 } from "lucide-react";
+import { Trash2, PlusCircle } from "lucide-react";
 import { toast } from "sonner";
 import { PageShell } from "@/components/PageShell";
 import { Button } from "@/components/ui/button";
@@ -104,7 +104,9 @@ function PlannerPage() {
           />
         </div>
         <div className="sm:col-span-4">
-          <Button type="submit">Add study slot</Button>
+          <Button type="submit">
+            <PlusCircle className="mr-1.5 h-4 w-4" /> Add study slot
+          </Button>
         </div>
       </form>
 
