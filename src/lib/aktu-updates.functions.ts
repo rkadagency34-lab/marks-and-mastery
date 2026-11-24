@@ -175,6 +175,7 @@ function extractNotices(html: string, pageUrl: string): AktuNotice[] {
 async function fetchPage(url: string): Promise<string> {
   const response = await fetch(url, {
     headers: { accept: "text/html,application/xhtml+xml" },
+    signal: AbortSignal.timeout(10_000),
   });
   if (!response.ok) throw new Error(`AKTU page request failed: ${response.status}`);
   return response.text();

@@ -14,6 +14,7 @@ import { Route as ExamsRouteImport } from './routes/exams'
 import { Route as MarksRouteImport } from './routes/marks'
 import { Route as PlannerRouteImport } from './routes/planner'
 import { Route as TasksRouteImport } from './routes/tasks'
+import { Route as UpdatesRouteImport } from './routes/updates'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const TasksRoute = TasksRouteImport.update({
   path: '/tasks',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UpdatesRoute = UpdatesRouteImport.update({
+  id: '/updates',
+  path: '/updates',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/marks': typeof MarksRoute
   '/planner': typeof PlannerRoute
   '/tasks': typeof TasksRoute
+  '/updates': typeof UpdatesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/marks': typeof MarksRoute
   '/planner': typeof PlannerRoute
   '/tasks': typeof TasksRoute
+  '/updates': typeof UpdatesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +70,15 @@ export interface FileRoutesById {
   '/marks': typeof MarksRoute
   '/planner': typeof PlannerRoute
   '/tasks': typeof TasksRoute
+  '/updates': typeof UpdatesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/exams' | '/marks' | '/planner' | '/tasks'
+  fullPaths: '/' | '/exams' | '/marks' | '/planner' | '/tasks' | '/updates'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/exams' | '/marks' | '/planner' | '/tasks'
-  id: '__root__' | '/' | '/exams' | '/marks' | '/planner' | '/tasks'
+  to: '/' | '/exams' | '/marks' | '/planner' | '/tasks' | '/updates'
+  id:
+    '__root__' | '/' | '/exams' | '/marks' | '/planner' | '/tasks' | '/updates'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +87,7 @@ export interface RootRouteChildren {
   MarksRoute: typeof MarksRoute
   PlannerRoute: typeof PlannerRoute
   TasksRoute: typeof TasksRoute
+  UpdatesRoute: typeof UpdatesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +127,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TasksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/updates': {
+      id: '/updates'
+      path: '/updates'
+      fullPath: '/updates'
+      preLoaderRoute: typeof UpdatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +143,7 @@ const rootRouteChildren: RootRouteChildren = {
   MarksRoute: MarksRoute,
   PlannerRoute: PlannerRoute,
   TasksRoute: TasksRoute,
+  UpdatesRoute: UpdatesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -10,7 +10,9 @@ import {
   TrendingUp,
 } from "lucide-react";
 import logo from "@/assets/logo.png";
+import { AktuUpdatesBanner } from "@/components/AktuUpdates";
 import { ProfileBadge } from "@/components/ProfileBadge";
+import { ThemeToggle } from "@/components/ThemeProvider";
 import { useExams, useProfiles, useSlots, useSubjects, useTasks } from "@/lib/study-store";
 
 export const Route = createFileRoute("/")({
@@ -28,6 +30,8 @@ export const Route = createFileRoute("/")({
         content:
           "Track subject-wise marks and percentage, manage your to-do list, plan a weekly timetable and count down to every exam.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Dashboard,
@@ -74,7 +78,7 @@ function LiveClock() {
   }, []);
 
   return (
-    <div className="rounded-xl bg-white/10 px-5 py-4 text-center backdrop-blur">
+      <div className="rounded-xl bg-primary-foreground/10 px-5 py-4 text-center backdrop-blur">
       <div className="flex items-center justify-center gap-2 text-xs font-medium opacity-80">
         <Clock className="h-4 w-4" /> Right now
       </div>
@@ -128,12 +132,15 @@ function Dashboard() {
               <img
                 src={logo}
                 alt="Smart Study Planner logo"
-                className="h-11 w-11 rounded-xl bg-white/90 p-1"
+                className="h-11 w-11 rounded-xl bg-primary-foreground/90 p-1"
               />
               <span className="text-lg font-bold tracking-tight">Smart Study Planner</span>
             </div>
-            <div className="rounded-full bg-white/10 p-1 text-foreground">
-              <ProfileBadge />
+            <div className="flex items-center gap-2">
+              <ThemeToggle className="text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground" />
+              <div className="rounded-full bg-primary-foreground/10 p-1 text-primary-foreground">
+                <ProfileBadge />
+              </div>
             </div>
           </div>
 
@@ -153,7 +160,8 @@ function Dashboard() {
         </div>
       </div>
 
-      <main className="mx-auto max-w-5xl space-y-10 px-5 py-10">
+      <main className="mx-auto max-w-5xl space-y-8 px-5 py-10">
+        <AktuUpdatesBanner />
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Stat
             icon={TrendingUp}

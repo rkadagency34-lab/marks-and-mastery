@@ -122,7 +122,16 @@ export function AktuUpdatesBanner() {
   const [selected, setSelected] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [pointerPaused, setPointerPaused] = useState(false);
-  const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const resumeTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setReducedMotion(preference.matches);
+    updatePreference();
+    preference.addEventListener("change", updatePreference);
+    return () => preference.removeEventListener("change", updatePreference);
+  }, []);
 
   useEffect(() => {
     if (!api) return;
@@ -135,10 +144,10 @@ export function AktuUpdatesBanner() {
   }, [api]);
 
   useEffect(() => {
-    if (!api || hovered || pointerPaused || result.notices.length < 2) return;
+    if (!api || hovered || pointerPaused || reducedMotion || result.notices.length < 2) return;
     const timer = window.setInterval(() => api.scrollNext(), 4000);
     return () => window.clearInterval(timer);
-  }, [api, hovered, pointerPaused, result.notices.length]);
+  }, [api, hovered, pointerPaused, reducedMotion, result.notices.length]);
 
   useEffect(
     () => () => {

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
 import { ProfileBadge } from "@/components/ProfileBadge";
+import { ThemeToggle } from "@/components/ThemeProvider";
 import logo from "@/assets/logo.png";
 
 export function PageShell({
@@ -43,7 +44,8 @@ export function PageShell({
               <p className="text-sm text-muted-foreground">{subtitle}</p>
             </div>
           </div>
-          <div className="ml-auto">
+          <div className="ml-auto flex items-center gap-2">
+            <ThemeToggle />
             <ProfileBadge />
           </div>
         </div>
